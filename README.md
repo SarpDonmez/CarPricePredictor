@@ -3,6 +3,8 @@
 A full-stack machine learning application that estimates used vehicle prices using historical and recent marketplace listings.
 
 **[Live Website](https://www.carvaluepredictor.com/)**
+<img width="793" height="895" alt="image" src="https://github.com/user-attachments/assets/2b8781f0-1739-4923-9e78-7cf560e17d01" />
+
 
 I independently developed this project over approximately a year to explore machine learning, large-scale data processing and full-stack web development.
 
