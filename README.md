@@ -1,157 +1,93 @@
 # Car Price Predictor
 
-A full-stack web application that uses machine learning to estimate the market value of used vehicles. The project combines a React and TypeScript frontend with a Node.js backend and a Python machine learning pipeline built using scikit-learn.
+A full-stack machine learning application that estimates used vehicle prices using historical and recent marketplace listings.
 
-The goal of this project was to create a practical tool that helps users estimate a reasonable selling price for a used vehicle based on real-world factors such as year, mileage, make, model, location, vehicle condition, and accident history.
+**[Live Website](https://www.carvaluepredictor.com/)**
+
+I independently developed this project over approximately a year to explore machine learning, large-scale data processing and full-stack web development.
 
 ## Features
 
-### Machine Learning Price Prediction
-- Uses a RandomForestRegressor machine learning model trained on real vehicle sales data.
-- Predicts used vehicle prices using important features including:
-  - Vehicle year
-  - Mileage/odometer reading
-  - Manufacturer
-  - Vehicle model
-- Provides estimated prices with confidence ranges to account for market variation.
-- Trained models are generated locally and excluded from version control due to their large file size.
+- Predicts used vehicle prices using a Random Forest regression model.
+- Supports Canadian and American vehicle markets.
+- Accounts for vehicle year, mileage, manufacturer and model.
+- Applies adjustments for condition, accident history and regional differences.
+- Finds comparable marketplace listings.
+- Supports currency and mileage unit conversions.
 
-### Vehicle Data Processing
-- Supports both US and Canadian vehicle markets.
-- Handles different mileage units and converts values when necessary.
-- Validates vehicle year and model combinations to reduce unrealistic predictions.
-- Applies additional adjustments based on:
-  - Vehicle condition
-  - Accident history
-  - Regional market differences
-  - Currency conversion
+## Machine Learning
 
-### Marketplace Comparison
-- Includes functionality to find similar vehicle listings for additional market context.
-- Compares vehicles based on:
-  - Make and model
-  - Year
-  - Mileage
-  - Location
-- Provides users with more information than a single predicted price.
+The model uses scikit-learn's `RandomForestRegressor` and was developed using datasets containing over **437,000 vehicle listings**.
 
-### Web Application
-- Interactive interface for entering vehicle information.
-- Provides real-time price estimates through a user-friendly frontend.
-- Connects a machine learning model with a complete full-stack application.
+The data preparation process includes:
 
-## Dataset
-
-The model was trained using a combination of vehicle listing datasets containing over **437,000 vehicle records**.
-
-The data preparation pipeline includes:
 - Cleaning and standardizing vehicle information
-- Separating combined make/model data
-- Removing invalid listings
-- Handling missing values
-- Preparing structured data for machine learning training
+- Separating manufacturer and model information
+- Removing invalid listings and handling missing values
+- Encoding categorical variables for model training
+
+## Development Challenges
+
+### Large-Scale Data Processing
+
+After encountering memory limitations while opening a dataset containing over 400,000 rows, I developed separate Python utilities to programmatically clean, filter and manipulate vehicle data.
+
+### Outdated Training Data
+
+Initial predictions were less reliable for newer vehicles. To supplement historical datasets with recent marketplace data, I developed a separate Craigslist web scraper that extracted vehicle specifications and listing prices.
+
+### Full-Stack Integration
+
+I connected a Python machine learning pipeline to a Node.js backend through subprocess communication, allowing users to generate predictions through a React frontend.
 
 ## Tech Stack
 
-### Frontend
-- React with TypeScript
-- Tailwind CSS
-- shadcn/ui components
-- TanStack Query for API state management
-- Wouter for routing
+| Component | Technologies |
+|-----------|--------------|
+| Frontend | React, TypeScript, Tailwind CSS |
+| Backend | Node.js, Express |
+| Machine Learning | Python, scikit-learn, pandas |
+| Model | Random Forest Regression |
+| Deployment | Render |
 
-### Backend
-- Node.js with Express
-- REST API architecture
-- Python integration through subprocess communication
-
-### Machine Learning
-- Python
-- scikit-learn
-- pandas
-- RandomForestRegressor
-- Label encoding for categorical vehicle data
-
-## Project Structure
-
-```
-CarPricePredictor/
-│
-├── client/              # React frontend
-├── server/              # Express backend
-│   └── python/          # Machine learning pipeline
-├── sample_data/         # Training datasets
-└── shared/              # Shared TypeScript schemas
-```
-
-## Getting Started
+## Installation
 
 ### Prerequisites
 
 - Node.js 18+
 - Python 3.8+
-- pip package manager
+- pip
 
-### Installation
-
-Clone the repository:
+### Setup
 
 ```bash
 git clone https://github.com/SarpDonmez/CarPricePredictor.git
 cd CarPricePredictor
-```
-
-Install JavaScript dependencies:
-
-```bash
 npm install
 ```
 
-Install Python dependencies:
+### Install Python Dependencies and Train the Model
 
 ```bash
 cd server/python
 pip install -r requirements.txt
-```
-
-### Training the Model
-
-The machine learning model can be trained locally using:
-
-```bash
 python car_price_model.py train
 ```
 
-This generates the trained model files locally.
-
-### Running the Application
-
-Start the development server:
+### Run the Application
 
 ```bash
+cd ../..
 npm run dev
 ```
 
-The application will open in your browser and allow users to enter vehicle information and receive price predictions.
+Trained model files are excluded from version control due to their size.
 
-## Future Improvements
+## Limitations and Future Improvements
 
-Possible improvements for future versions include:
+- Improve prediction accuracy for underrepresented vehicle models.
+- Reduce prediction latency and optimize model loading.
+- Incorporate additional features such as trim, engine size and transmission.
+- Improve training data coverage as market conditions change.
 
-- Training more advanced machine learning models
-- Adding additional vehicle features such as trim level, engine type, and transmission
-- Improving prediction accuracy with more market data
-- Deploying the application publicly
-- Adding user accounts and saved vehicle estimates
-
-## What I Learned
-
-Building this project helped me gain experience with:
-
-- Connecting a machine learning model to a full-stack web application
-- Designing communication between different programming languages
-- Cleaning and preparing large real-world datasets
-- Building and evaluating machine learning pipelines
-- Developing frontend applications with React and TypeScript
-- Creating backend APIs using Node.js and Express
-- Using Git and GitHub for version control and project documentation
+Predictions are estimates based on vehicle listing prices and may differ from actual transaction prices.
